@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Degen Bro | The Garri Ambassador — $0 Crypto Opportunities</title>
+<meta name="description" content="Degen Bro is X's Garri Ambassador — helping 39,000+ degens turn $0 into real crypto opportunities through airdrops, quests, and zero-capital plays." />
+<meta property="og:title" content="Degen Bro | The Garri Ambassador" />
+<meta property="og:description" content="Zero capital. Full bag. Join 39,000+ degens following $0 crypto opportunities." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#1C1712" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231C1712'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='900' fill='%23E3A02B' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+:root{
+  /* colors — grounded in garri, cast-iron pans, danfo signage, market paper */
+  --ink:#1C1712;
+  --ink-soft:#26201A;
+  --wood:#5C4030;
+  --wood-dark:#42301F;
+  --parchment:#F4E8D3;
+  --paper:#FBF4E7;
+  --corkboard:#4A3B2A;
+  --garri-gold:#E3A02B;
+  --garri-gold-bright:#F5B942;
+  --signage-red:#C63D2F;
+  --bottle-green:#3F6B4A;
+  --parchment-muted:#C7B79C;
+  --ink-muted:#6B5C46;
+
+  --font-display:'Bungee', 'Arial Black', sans-serif;
+  --font-body:'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', 'Courier New', monospace;
+
+  --container-w:1180px;
+  --radius-sm:8px;
+  --radius-md:16px;
+  --radius-lg:26px;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+body{
+  font-family:var(--font-body);
+  background:var(--ink);
+  color:var(--parchment);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+button{ font:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+input{ font:inherit; }
+h1,h2,h3,h4{ line-height:1.15; }
+.container{ max-width:var(--container-w); margin-inline:auto; padding-inline:24px; position:relative; z-index:1; }
+section[id]{ scroll-margin-top:96px; }
+::selection{ background:var(--garri-gold); color:var(--ink); }
+a:focus-visible, button:focus-visible, input:focus-visible{ outline:2px solid var(--garri-gold); outline-offset:3px; }
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:var(--ink); }
+::-webkit-scrollbar-thumb{ background:var(--wood); border-radius:10px; }
+
+/* grain texture overlay — sells the paper/wood/board materiality */
+.noise-overlay{
+  position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ NOSCRIPT FALLBACK ============ */
+noscript .reveal, .no-js .reveal{ opacity:1 !important; transform:none !important; }
+
+/* ============ SCROLL PROGRESS ============ */
+.scroll-progress{ position:fixed; top:0; left:0; height:3px; width:0%; background:var(--garri-gold); z-index:1001; }
+
+/* ============ HEADER ============ */
+.header{ position:fixed; top:0; left:0; right:0; z-index:1000; padding:22px 0; transition:background .3s var(--ease), padding .3s var(--ease); }
+.header.scrolled{ background:rgba(28,23,18,.9); backdrop-filter:blur(14px); padding:14px 0; border-bottom:1px solid rgba(227,160,43,.18); }
+.header__inner{ display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.logo{ font-family:var(--font-display); font-size:1.05rem; letter-spacing:.02em; color:var(--parchment); text-transform:uppercase; flex-shrink:0; }
+.logo span{ color:var(--garri-gold); }
+.nav{ flex:1; display:flex; justify-content:center; }
+.nav__list{ display:flex; gap:30px; align-items:center; }
+.nav__link{ font-family:var(--font-mono); font-size:.76rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--parchment-muted); position:relative; padding:4px 0; transition:color .2s; }
+.nav__link::after{ content:''; position:absolute; left:0; bottom:-3px; width:0; height:2px; background:var(--garri-gold); transition:width .25s var(--ease); }
+.nav__link:hover,.nav__link.active{ color:var(--parchment); }
+.nav__link.active::after{ width:100%; }
+.header__actions{ display:flex; align-items:center; gap:16px; flex-shrink:0; }
+.hamburger{ display:none; flex-direction:column; gap:5px; width:26px; z-index:1002; }
+.hamburger span{ display:block; height:2px; width:100%; background:var(--parchment); border-radius:2px; transition:transform .3s var(--ease), opacity .3s; }
+.hamburger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.hamburger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+@media (max-width:860px){
+  .nav{ display:none; }
+  .header__actions .btn{ display:none; }
+  .hamburger{ display:flex; }
+}
+
+.mobile-nav{ position:fixed; top:0; right:-100%; width:min(320px,80%); height:100vh; background:var(--ink-soft); z-index:1001; padding:100px 30px 30px; transition:right .35s var(--ease); display:flex; flex-direction:column; gap:22px; border-left:2px solid var(--garri-gold); }
+.mobile-nav.open{ right:0; }
+.mobile-nav a{ font-family:var(--font-display); font-size:1.15rem; color:var(--parchment); text-transform:uppercase; }
+.mobile-nav .btn{ margin-top:12px; align-self:flex-start; }
+.mobile-nav-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000; opacity:0; pointer-events:none; transition:opacity .3s; }
+.mobile-nav-overlay.open{ opacity:1; pointer-events:auto; }
+body.no-scroll{ overflow:hidden; }
+
+/* ============ BUTTONS ============ */
+.btn{ display:inline-flex; align-items:center; gap:9px; font-family:var(--font-mono); font-weight:600; font-size:.83rem; letter-spacing:.03em; text-transform:uppercase; padding:15px 26px; border-radius:8px; white-space:nowrap; transition:transform .18s var(--ease), box-shadow .18s var(--ease); }
+.btn svg{ width:16px; height:16px; flex-shrink:0; }
+.btn--ticket{ position:relative; background:var(--garri-gold); color:var(--ink); box-shadow:0 6px 0 var(--wood-dark); }
+.btn--ticket::before,.btn--ticket::after{ content:''; position:absolute; top:50%; width:13px; height:13px; border-radius:50%; background:var(--notch-bg, var(--ink)); transform:translateY(-50%); }
+.btn--ticket::before{ left:-6px; } .btn--ticket::after{ right:-6px; }
+.btn--ticket:hover{ transform:translateY(-2px); box-shadow:0 8px 0 var(--wood-dark); }
+.btn--ticket:active{ transform:translateY(5px); box-shadow:0 1px 0 var(--wood-dark); }
+.btn--outline{ border:2px dashed rgba(244,232,211,.35); color:var(--parchment); }
+.btn--outline:hover{ border-color:var(--garri-gold); color:var(--garri-gold-bright); }
+.btn--sm{ padding:10px 18px; font-size:.7rem; }
+
+/* ============ HERO ============ */
+.hero{ --notch-bg:var(--ink); background:var(--ink); min-height:100vh; min-height:100svh; display:flex; align-items:center; padding:130px 0 70px; text-align:center; }
+.hero__inner{ max-width:720px; margin-inline:auto; }
+.badge{ display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; border:1px solid rgba(227,160,43,.4); font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--garri-gold-bright); margin-bottom:26px; }
+.hero__title{ font-family:var(--font-display); text-transform:uppercase; font-size:clamp(2.3rem,7vw,4.4rem); line-height:1.1; color:var(--garri-gold); text-shadow:3px 3px 0 var(--wood-dark), 6px 6px 0 var(--wood-dark); margin-bottom:22px; }
+.hero__subtitle{ font-size:1.08rem; color:var(--parchment-muted); max-width:520px; margin:0 auto 40px; }
+.rate-board{ background:var(--wood); border:3px solid var(--garri-gold); border-radius:14px; padding:26px 28px 20px; max-width:420px; margin:0 auto 40px; transform:rotate(-1.5deg); box-shadow:0 18px 40px rgba(0,0,0,.45); animation:hang-in 1.1s var(--ease) both; animation-delay:.2s; }
+@keyframes hang-in{
+  0%{ transform:rotate(7deg) translateY(-26px); opacity:0; }
+  55%{ transform:rotate(-3.5deg) translateY(6px); opacity:1; }
+  78%{ transform:rotate(1deg) translateY(-3px); }
+  100%{ transform:rotate(-1.5deg) translateY(0); opacity:1; }
+}
+@media (prefers-reduced-motion:reduce){ .rate-board{ animation:none; transform:rotate(-1.5deg); } }
+.rate-board__header{ display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px dashed rgba(244,232,211,.3); padding-bottom:12px; margin-bottom:12px; }
+.rate-board__title{ font-family:var(--font-mono); font-weight:600; font-size:.78rem; letter-spacing:.08em; color:var(--parchment); text-transform:uppercase; }
+.rate-board__sub{ font-family:var(--font-mono); font-size:.68rem; color:var(--garri-gold); text-transform:uppercase; }
+.rate-row{ display:flex; align-items:baseline; gap:8px; padding:6px 0; font-family:var(--font-mono); }
+.rate-row__name{ font-size:.82rem; color:var(--parchment-muted); text-transform:uppercase; letter-spacing:.02em; white-space:nowrap; }
+.rate-row__leader{ flex:1; border-bottom:2px dotted rgba(227,160,43,.5); margin-bottom:4px; }
+.rate-row__value{ font-size:.92rem; font-weight:600; color:var(--garri-gold-bright); white-space:nowrap; }
+.rate-board__footer{ font-family:var(--font-mono); font-size:.66rem; color:rgba(244,232,211,.45); text-align:center; margin-top:12px; font-style:italic; }
+.hero__actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
+.scroll-cue{ margin-top:56px; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.15em; color:var(--parchment-muted); text-transform:uppercase; opacity:.7; }
+
+/* ============ TICKER ============ */
+.ticker{ background:var(--wood); border-top:1px solid rgba(227,160,43,.3); border-bottom:1px solid rgba(227,160,43,.3); overflow:hidden; padding:14px 0; }
+.ticker__track{ display:flex; width:max-content; gap:0; animation:marquee 26s linear infinite; }
+@media (prefers-reduced-motion:reduce){ .ticker__track{ animation-duration:90s; } }
+.ticker__seg{ display:flex; gap:28px; padding-right:28px; }
+.ticker__track span{ font-family:var(--font-mono); font-weight:600; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; color:var(--parchment); white-space:nowrap; }
+.ticker__track span em{ color:var(--garri-gold-bright); font-style:normal; }
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+
+/* ============ SECTION COMMON ============ */
+.section{ padding:110px 0; }
+.section-head{ max-width:600px; margin-bottom:52px; }
+.eyebrow{ display:block; font-family:var(--font-mono); font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--garri-gold); margin-bottom:14px; }
+.section-head h2{ font-family:var(--font-display); text-transform:uppercase; font-size:clamp(1.8rem,4vw,2.7rem); margin-bottom:14px; }
+.section-head p{ color:var(--ink-muted); font-size:1.02rem; max-width:520px; }
+.on-ink .section-head p{ color:var(--parchment-muted); }
+.on-ink .section-head h2{ color:var(--parchment); }
+.on-ink .eyebrow{ color:var(--garri-gold-bright); }
+
+/* ============ ABOUT ============ */
+.about{ background:var(--parchment); color:var(--ink); }
+.about .eyebrow{ color:#9c6a1c; }
+.about .section-head h2{ color:var(--ink); }
+.about__inner{ display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:start; }
+.about__content p{ color:#4a3c28; margin-bottom:16px; font-size:1.03rem; max-width:520px; }
+.permit{ background:var(--ink); color:var(--parchment); border:2px solid var(--garri-gold); border-radius:var(--radius-md); padding:28px; box-shadow:0 16px 34px rgba(0,0,0,.18); }
+.permit__title{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--garri-gold); border-bottom:1px dashed rgba(227,160,43,.4); padding-bottom:12px; margin-bottom:14px; }
+.permit__row{ display:flex; justify-content:space-between; gap:12px; font-family:var(--font-mono); font-size:.82rem; padding:7px 0; border-bottom:1px dotted rgba(244,232,211,.15); }
+.permit__row span:first-child{ color:var(--parchment-muted); text-transform:uppercase; letter-spacing:.03em; }
+.permit__row span:last-child{ color:var(--parchment); font-weight:600; text-align:right; }
+.permit__quote{ margin-top:18px; padding-top:16px; border-top:1px dashed rgba(227,160,43,.4); font-style:italic; font-size:1rem; color:var(--parchment); }
+.permit__quote small{ display:block; margin-top:8px; font-style:normal; font-family:var(--font-mono); font-size:.7rem; color:var(--garri-gold-bright); text-transform:uppercase; letter-spacing:.05em; }
+@media (max-width:900px){ .about__inner{ grid-template-columns:1fr; } }
+
+/* ============ OPPORTUNITIES / MENU ============ */
+.menu{ background:var(--ink); }
+.menu-list{ border-top:2px solid rgba(227,160,43,.35); }
+.menu-row{ display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:12px; padding:20px 0 6px; border-bottom:1px dashed rgba(244,232,211,.15); }
+.menu-row__icon{ font-size:1.3rem; }
+.menu-row__name{ font-family:var(--font-mono); font-weight:600; font-size:1rem; color:var(--parchment); text-transform:uppercase; letter-spacing:.02em; }
+.menu-row__leader{ border-bottom:2px dotted rgba(227,160,43,.4); margin-bottom:5px; }
+.menu-row__price{ font-family:var(--font-mono); font-weight:700; font-size:1rem; color:var(--garri-gold-bright); }
+.menu-row__desc{ grid-column:2 / 4; font-size:.94rem; color:var(--parchment-muted); padding-bottom:14px; max-width:520px; }
+.menu-note{ margin-top:36px; display:flex; gap:14px; align-items:flex-start; padding:22px 24px; border-radius:var(--radius-md); background:rgba(198,61,47,.12); border:1px solid rgba(198,61,47,.4); }
+.menu-note strong{ color:#e8735f; }
+.menu-note p{ color:var(--parchment-muted); font-size:.92rem; }
+@media (max-width:600px){
+  .menu-row{ grid-template-columns:auto 1fr; }
+  .menu-row__price{ grid-column:2; justify-self:start; margin-top:2px; }
+  .menu-row__leader{ display:none; }
+  .menu-row__desc{ grid-column:1/3; }
+}
+
+/* ============ TESTIMONIALS / BOARD ============ */
+.board{ background:var(--corkboard); }
+.board .section-head h2{ color:var(--parchment); }
+.board .section-head p{ color:var(--parchment-muted); }
+.board .eyebrow{ color:var(--garri-gold-bright); }
+.slider{ position:relative; max-width:640px; margin:0 auto; }
+.slider__viewport{ overflow:hidden; }
+.slider__track{ display:flex; transition:transform .5s var(--ease); }
+.slider__slide{ flex:0 0 100%; padding:10px; }
+.note{ background:var(--paper); color:var(--ink); border-radius:6px; padding:34px 30px; text-align:center; position:relative; box-shadow:0 14px 30px rgba(0,0,0,.3); transform:rotate(var(--tilt,-1deg)); }
+.note::before{ content:''; position:absolute; top:-9px; left:50%; transform:translateX(-50%); width:18px; height:18px; border-radius:50%; background:var(--signage-red); box-shadow:0 2px 4px rgba(0,0,0,.4); }
+.note p{ font-size:1.08rem; font-weight:500; margin-bottom:16px; color:#332818; }
+.note .handle{ font-family:var(--font-mono); color:#9c6a1c; font-weight:600; font-size:.85rem; }
+.slider__slide:nth-child(2n) .note{ --tilt:1.2deg; }
+.slider__slide:nth-child(3n) .note{ --tilt:-0.6deg; }
+.slider__controls{ display:flex; justify-content:center; align-items:center; gap:18px; margin-top:26px; }
+.slider__btn{ width:38px; height:38px; border-radius:50%; background:var(--ink-soft); border:1px solid rgba(227,160,43,.35); display:flex; align-items:center; justify-content:center; color:var(--parchment); transition:.2s; }
+.slider__btn:hover{ border-color:var(--garri-gold); color:var(--garri-gold-bright); }
+.slider__dots{ display:flex; gap:7px; }
+.slider__dot{ width:7px; height:7px; border-radius:50%; background:rgba(244,232,211,.3); transition:.25s; }
+.slider__dot.active{ background:var(--garri-gold); width:20px; border-radius:4px; }
+
+/* ============ JOIN ============ */
+.join{ --notch-bg:var(--ink); background:var(--ink); }
+.join__grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.sign-card{ background:var(--ink-soft); border:2px solid rgba(227,160,43,.3); border-radius:var(--radius-md); padding:34px 32px; }
+.sign-card__icon{ width:50px; height:50px; border-radius:12px; background:var(--garri-gold); display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+.sign-card__icon svg{ width:24px; height:24px; color:var(--ink); }
+.sign-card .eyebrow{ margin-bottom:6px; }
+.sign-card h3{ font-family:var(--font-display); font-size:1.3rem; text-transform:uppercase; color:var(--garri-gold-bright); margin-bottom:10px; }
+.sign-card p{ color:var(--parchment-muted); font-size:.96rem; margin-bottom:24px; }
+.sign-card__actions{ display:flex; gap:12px; flex-wrap:wrap; }
+@media (max-width:760px){ .join__grid{ grid-template-columns:1fr; } }
+
+/* ============ FAQ ============ */
+.faq{ background:var(--parchment); color:var(--ink); }
+.faq .eyebrow{ color:#9c6a1c; }
+.faq .section-head h2{ color:var(--ink); }
+.faq-list{ max-width:720px; }
+.faq-item{ border-bottom:1px dashed rgba(74,60,40,.3); }
+.faq-item__q{ width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 2px; text-align:left; font-family:var(--font-mono); font-size:.98rem; font-weight:600; color:#2a2115; }
+.faq-item__q svg{ flex-shrink:0; transition:transform .3s var(--ease); color:#9c6a1c; }
+.faq-item.open .faq-item__q svg{ transform:rotate(180deg); }
+.faq-item__a{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease); }
+.faq-item__a p{ padding:0 2px 22px; color:#5c4c36; font-size:.96rem; max-width:600px; }
+.faq-item.open .faq-item__a{ max-height:260px; }
+
+/* ============ NEWSLETTER ============ */
+.newsletter{ --notch-bg:var(--wood); background:var(--wood); text-align:center; }
+.newsletter h2{ font-family:var(--font-display); text-transform:uppercase; font-size:clamp(1.6rem,3.6vw,2.3rem); color:var(--garri-gold-bright); margin-bottom:12px; }
+.newsletter > .container > p{ color:var(--parchment-muted); margin-bottom:30px; max-width:480px; margin-inline:auto; }
+#newsletterForm{ display:flex; gap:12px; max-width:440px; margin:0 auto; }
+#newsletterForm input{ flex:1; padding:14px 18px; border-radius:8px; background:rgba(244,232,211,.08); border:2px solid rgba(244,232,211,.25); color:var(--parchment); font-family:var(--font-mono); font-size:.88rem; }
+#newsletterForm input::placeholder{ color:rgba(244,232,211,.45); }
+#newsletterForm input:focus{ outline:none; border-color:var(--garri-gold); }
+.form-note{ margin-top:14px; font-size:.76rem; color:rgba(244,232,211,.5); font-family:var(--font-mono); }
+.form-success{ font-family:var(--font-mono); font-weight:600; font-size:1rem; color:var(--garri-gold-bright); }
+@keyframes shake{ 10%,90%{transform:translateX(-2px);} 20%,80%{transform:translateX(4px);} 30%,50%,70%{transform:translateX(-6px);} 40%,60%{transform:translateX(6px);} }
+.shake{ animation:shake .5s; }
+@media (max-width:560px){ #newsletterForm{ flex-direction:column; } }
+
+/* ============ FOOTER ============ */
+.footer{ background:var(--ink); padding-top:80px; }
+.footer__inner{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:44px; padding-bottom:44px; border-bottom:1px dashed rgba(227,160,43,.25); }
+.footer__brand .logo{ display:inline-block; margin-bottom:14px; }
+.footer__brand p{ color:var(--parchment-muted); max-width:280px; margin-bottom:20px; font-size:.94rem; }
+.footer__socials{ display:flex; gap:12px; }
+.social-icon{ width:38px; height:38px; border-radius:50%; background:var(--ink-soft); border:1px solid rgba(227,160,43,.3); display:flex; align-items:center; justify-content:center; transition:.2s; }
+.social-icon:hover{ background:var(--garri-gold); }
+.social-icon:hover svg{ color:var(--ink); }
+.social-icon svg{ width:17px; height:17px; color:var(--parchment); }
+.footer-col h4{ font-family:var(--font-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--garri-gold); margin-bottom:16px; }
+.footer-col ul{ display:flex; flex-direction:column; gap:10px; }
+.footer-col a{ color:var(--parchment-muted); font-size:.92rem; transition:.2s; }
+.footer-col a:hover{ color:var(--garri-gold-bright); }
+.footer__bottom{ padding:22px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-family:var(--font-mono); font-size:.72rem; color:rgba(244,232,211,.4); }
+.footer__bottom .disclaimer{ max-width:560px; }
+@media (max-width:760px){ .footer__inner{ grid-template-columns:1fr; } }
+
+/* ============ BACK TO TOP ============ */
+.back-to-top{ position:fixed; bottom:26px; right:26px; width:46px; height:46px; border-radius:50%; background:var(--garri-gold); color:var(--ink); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transform:translateY(10px); transition:.3s var(--ease); z-index:999; box-shadow:0 8px 22px rgba(0,0,0,.4); }
+.back-to-top.visible{ opacity:1; pointer-events:auto; transform:none; }
+.back-to-top:hover{ background:var(--garri-gold-bright); }
+
+/* ============ REVEAL ============ */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.is-visible{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<noscript>
+<style>
+  .reveal{ opacity:1!important; transform:none!important; }
+  .faq-item__a{ max-height:none!important; }
+  .mobile-nav,.mobile-nav-overlay,.hamburger{ display:none!important; }
+  .nav{ display:flex!important; }
+  @media (max-width:860px){ .nav{ display:flex!important; } .nav__list{ flex-wrap:wrap; justify-content:center; gap:16px; } }
+</style>
+</noscript>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#home" class="logo">DEGEN<span>BRO</span></a>
+    <nav class="nav">
+      <ul class="nav__list">
+        <li><a href="#home" class="nav__link" data-nav>Home</a></li>
+        <li><a href="#about" class="nav__link" data-nav>About</a></li>
+        <li><a href="#opportunities" class="nav__link" data-nav>Plays</a></li>
+        <li><a href="#community" class="nav__link" data-nav>Community</a></li>
+        <li><a href="#faq" class="nav__link" data-nav>FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <a href="https://t.me/WWDegenbro" target="_blank" rel="noopener noreferrer" class="btn btn--ticket btn--sm">Join Telegram</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#opportunities">Plays</a>
+  <a href="#community">Community</a>
+  <a href="#faq">FAQ</a>
+  <a href="https://t.me/WWDegenbro" target="_blank" rel="noopener noreferrer" class="btn btn--ticket">Join Telegram</a>
+</div>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <span class="badge reveal">🇳🇬 X's Garri Ambassador</span>
+      <h1 class="hero__title reveal">Zero Capital.<br>Full Bag.</h1>
+      <p class="hero__subtitle reveal">They call him the Garri Ambassador — because if it costs money to start, it's not alpha. 39,000+ degens use his $0 playbook to turn nothing into something real.</p>
+
+      <div class="rate-board reveal" aria-label="Degen Bro stats">
+        <div class="rate-board__header">
+          <span class="rate-board__title">The Garri Exchange</span>
+          <span class="rate-board__sub">Today's Rates</span>
+        </div>
+        <ul class="rate-board__list">
+          <li class="rate-row"><span class="rate-row__name">Capital required</span><span class="rate-row__leader"></span><span class="rate-row__value">₦0</span></li>
+          <li class="rate-row"><span class="rate-row__name">Followers on X</span><span class="rate-row__leader"></span><span class="rate-row__value" data-target="39" data-suffix="K+">39K+</span></li>
+          <li class="rate-row"><span class="rate-row__name">Alpha in supply</span><span class="rate-row__leader"></span><span class="rate-row__value">No cap</span></li>
+          <li class="rate-row"><span class="rate-row__name">Excuses accepted</span><span class="rate-row__leader"></span><span class="rate-row__value">None</span></li>
+        </ul>
+        <div class="rate-board__footer">Rates locked in by the Garri Ambassador himself</div>
+      </div>
+
+      <div class="hero__actions reveal">
+        <a href="https://x.com/degenBRO__" target="_blank" rel="noopener noreferrer" class="btn btn--ticket">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 10.2 20.9 2h-2.2l-6.2 7.1L7.6 2H2l7.6 10.8L2 22h2.2l6.6-7.5L16.4 22H22l-8.4-11.8Zm-2.3 2.6-.8-1.1L4.4 3.5h2.3l4.9 6.9.8 1.1 6.4 8.9h-2.3l-5.2-7.6Z"/></svg>
+          Follow on X
+        </a>
+        <a href="https://t.me/WWDegenbro" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 2.5 2.7 10.1c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.9 5.7c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.4c.3-1.2-.5-1.8-1.6-1.3ZM8.3 13.5l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.6-4.6Z"/></svg>
+          Join Telegram
+        </a>
+      </div>
+
+      <div class="scroll-cue">Scroll for the menu ↓</div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__seg">
+        <span>₦0 <em>Capital</em></span><span><em>39K+</em> Degens</span><span>The <em>Garri</em> Ambassador</span><span><em>Alpha</em> Over Hype</span><span>DYOR <em>Always</em></span><span>No Seed Phrase, <em>Ever</em></span>
+      </div>
+      <div class="ticker__seg">
+        <span>₦0 <em>Capital</em></span><span><em>39K+</em> Degens</span><span>The <em>Garri</em> Ambassador</span><span><em>Alpha</em> Over Hype</span><span>DYOR <em>Always</em></span><span>No Seed Phrase, <em>Ever</em></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section about" id="about">
+    <div class="container about__inner">
+      <div class="about__content">
+        <div class="section-head reveal">
+          <span class="eyebrow">The File</span>
+          <h2>Who is Degen Bro?</h2>
+        </div>
+        <p class="reveal">Degen Bro didn't start with capital. He started with a wallet, a WiFi connection, and the conviction that you don't need money to make money.</p>
+        <p class="reveal">What began as free alpha shared with a few friends is now one of X's most trusted degen communities — 39,000-plus strong and still counting.</p>
+        <p class="reveal">They call him the Garri Ambassador because he keeps the community fed, literally and figuratively. His rule has never changed: if it costs $0 to start, he tests it, breaks it down, and shares it first — no paid promotions dressed up as advice.</p>
+      </div>
+      <div class="permit reveal">
+        <div class="permit__title">Hustle Permit</div>
+        <div class="permit__row"><span>Name</span><span>Degen Bro</span></div>
+        <div class="permit__row"><span>Role</span><span>Garri Ambassador</span></div>
+        <div class="permit__row"><span>Licensed for</span><span>$0 Opportunities</span></div>
+        <div class="permit__row"><span>Handle</span><span>@degenBRO__</span></div>
+        <div class="permit__row"><span>Status</span><span>Active</span></div>
+        <div class="permit__quote">"You don't need capital. You need conviction."<small>— Degen Bro</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu on-ink" id="opportunities">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Today's Menu</span>
+        <h2>Zero-Capital Plays, Served Fresh</h2>
+        <p>Every item on this board costs the same thing: nothing. Pick what you can start today.</p>
+      </div>
+      <ul class="menu-list">
+        <li class="menu-row reveal">
+          <span class="menu-row__icon">🪂</span><span class="menu-row__name">Airdrop Farming</span><span class="menu-row__leader"></span><span class="menu-row__price">₦0</span>
+          <span class="menu-row__desc">Show up early, interact with the protocol, get paid when the token lands.</span>
+        </li>
+        <li class="menu-row reveal">
+          <span class="menu-row__icon">🧪</span><span class="menu-row__name">Testnets &amp; Quests</span><span class="menu-row__leader"></span><span class="menu-row__price">₦0</span>
+          <span class="menu-row__desc">Galxe, Zealy, Layer3 — small onchain tasks, real rewards.</span>
+        </li>
+        <li class="menu-row reveal">
+          <span class="menu-row__icon">🔗</span><span class="menu-row__name">Referral Plays</span><span class="menu-row__leader"></span><span class="menu-row__price">₦0</span>
+          <span class="menu-row__desc">Share what already works for you. Get paid for the recommendation.</span>
+        </li>
+        <li class="menu-row reveal">
+          <span class="menu-row__icon">✍️</span><span class="menu-row__name">Content-to-Earn</span><span class="menu-row__leader"></span><span class="menu-row__price">₦0</span>
+          <span class="menu-row__desc">Turn your timeline activity into token rewards, no extra work.</span>
+        </li>
+        <li class="menu-row reveal">
+          <span class="menu-row__icon">🎁</span><span class="menu-row__name">Verified Giveaways</span><span class="menu-row__leader"></span><span class="menu-row__price">₦0</span>
+          <span class="menu-row__desc">Community drops only. Never a DM, never a form asking for your seed phrase.</span>
+        </li>
+        <li class="menu-row reveal">
+          <span class="menu-row__icon">🎓</span><span class="menu-row__name">Learn &amp; Earn</span><span class="menu-row__leader"></span><span class="menu-row__price">₦0</span>
+          <span class="menu-row__desc">Finish a short course, collect the reward. Easiest win in crypto.</span>
+        </li>
+      </ul>
+      <div class="menu-note reveal">
+        <span>🔒</span>
+        <p><strong>House rule:</strong> nobody — nobody — should ever ask for your seed phrase or private keys. If they do, it's not on the menu. It's a scam.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section board" id="community">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pinned to the Board</span>
+        <h2>Real Talk From the Community</h2>
+        <p>A few notes from the timeline. Sample community feedback — swap in the real ones as they roll in.</p>
+      </div>
+      <div class="slider">
+        <div class="slider__viewport">
+          <div class="slider__track" id="sliderTrack">
+            <div class="slider__slide"><div class="note"><p>"Followed the testnet alpha for two months. Zero capital in, first real bag out."</p><span class="handle">@cryptojide</span></div></div>
+            <div class="slider__slide"><div class="note"><p>"Only KOL I trust for actual $0 plays. Not 'buy my course' nonsense."</p><span class="handle">@laraibuilds</span></div></div>
+            <div class="slider__slide"><div class="note"><p>"Garri gang eating good because of this man 😂🔥"</p><span class="handle">@naija_degen</span></div></div>
+            <div class="slider__slide"><div class="note"><p>"No grammar, no jargon — just steps I could actually follow."</p><span class="handle">@tamsinonchain</span></div></div>
+            <div class="slider__slide"><div class="note"><p>"Called three airdrops before they were cool. Respect."</p><span class="handle">@ade_defi</span></div></div>
+          </div>
+        </div>
+        <div class="slider__controls">
+          <button class="slider__btn" id="prevSlide" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="slider__dots" id="sliderDots">
+            <button class="slider__dot active" data-i="0" aria-label="Go to testimonial 1"></button>
+            <button class="slider__dot" data-i="1" aria-label="Go to testimonial 2"></button>
+            <button class="slider__dot" data-i="2" aria-label="Go to testimonial 3"></button>
+            <button class="slider__dot" data-i="3" aria-label="Go to testimonial 4"></button>
+            <button class="slider__dot" data-i="4" aria-label="Go to testimonial 5"></button>
+          </div>
+          <button class="slider__btn" id="nextSlide" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section join">
+    <div class="container join__grid">
+      <div class="sign-card reveal">
+        <div class="sign-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 10.2 20.9 2h-2.2l-6.2 7.1L7.6 2H2l7.6 10.8L2 22h2.2l6.6-7.5L16.4 22H22l-8.4-11.8Zm-2.3 2.6-.8-1.1L4.4 3.5h2.3l4.9 6.9.8 1.1 6.4 8.9h-2.3l-5.2-7.6Z"/></svg></div>
+        <span class="eyebrow">X (Twitter)</span>
+        <h3>@degenBRO__</h3>
+        <p>39,000+ degens getting daily alpha threads, zero-capital breakdowns, and market commentary that doesn't waste your time.</p>
+        <div class="sign-card__actions">
+          <a href="https://x.com/degenBRO__" target="_blank" rel="noopener noreferrer" class="btn btn--ticket btn--sm">Follow on X</a>
+        </div>
+      </div>
+      <div class="sign-card reveal">
+        <div class="sign-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 2.5 2.7 10.1c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.9 5.7c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.4c.3-1.2-.5-1.8-1.6-1.3ZM8.3 13.5l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.6-4.6Z"/></svg></div>
+        <span class="eyebrow">Telegram</span>
+        <h3>WWDegenbro</h3>
+        <p>Where the drops land first — real-time alerts, community chat, and the questions you actually want answered.</p>
+        <div class="sign-card__actions">
+          <a href="https://t.me/WWDegenbro" target="_blank" rel="noopener noreferrer" class="btn btn--ticket btn--sm">Join the Group</a>
+          <button class="btn btn--outline btn--sm" id="copyTelegram" data-copy="https://t.me/WWDegenbro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Good to Know</span>
+        <h2>Ask Well Well</h2>
+        <p>The questions that come up most, answered straight — no long grammar.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-item__q" aria-expanded="false">Do I really need $0 to get started?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="faq-item__a"><p>Yes. Every opportunity shared here is chosen because it requires no upfront capital — just time, a wallet, and a willingness to learn.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" aria-expanded="false">Is this financial advice?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="faq-item__a"><p>No. Everything shared is for educational and informational purposes only. Always do your own research (DYOR) before participating in any opportunity.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" aria-expanded="false">How do I join the community?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="faq-item__a"><p>Follow @degenBRO__ on X for daily threads, and join the Telegram group for real-time updates and community chat.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" aria-expanded="false">Are giveaways ever run through DMs?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="faq-item__a"><p>Never. Official giveaways don't require DMs, forms, or your seed phrase. If someone claiming to be Degen Bro messages you first, it's an impersonator.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" aria-expanded="false">What does "Garri Ambassador" mean?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="faq-item__a"><p>It's a nod to the hustle — garri is cheap, filling, and gets you through. The nickname reflects a no-capital-needed, community-first approach to crypto.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" aria-expanded="false">How often are new opportunities shared?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="faq-item__a"><p>Regularly — mainly through X threads and inside the Telegram group, so keep notifications on.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section newsletter">
+    <div class="container">
+      <h2 class="reveal">Get the Next Drop First</h2>
+      <p class="reveal">Drop your email. When a new $0 play goes live, you hear about it before the timeline does.</p>
+      <form id="newsletterForm" class="reveal">
+        <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" required />
+        <button type="submit" class="btn btn--ticket">Sign Me Up</button>
+      </form>
+      <p class="form-note">Unsubscribe anytime. Zero spam, as promised.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="logo">DEGEN<span>BRO</span></a>
+        <p>The Garri Ambassador — turning $0 into opportunity, one play at a time.</p>
+        <div class="footer__socials">
+          <a href="https://x.com/degenBRO__" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Follow on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 10.2 20.9 2h-2.2l-6.2 7.1L7.6 2H2l7.6 10.8L2 22h2.2l6.6-7.5L16.4 22H22l-8.4-11.8Zm-2.3 2.6-.8-1.1L4.4 3.5h2.3l4.9 6.9.8 1.1 6.4 8.9h-2.3l-5.2-7.6Z"/></svg></a>
+          <a href="https://t.me/WWDegenbro" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Join Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 2.5 2.7 10.1c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.9 5.7c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.4c.3-1.2-.5-1.8-1.6-1.3ZM8.3 13.5l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.6-4.6Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#opportunities">Plays</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://x.com/degenBRO__" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+          <li><a href="https://t.me/WWDegenbro" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Degen Bro. All rights reserved.</span>
+      <span class="disclaimer">For education, not financial advice. Always DYOR. Never share your seed phrase or private keys.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Sticky header + scroll progress + back-to-top */
+  var header = document.getElementById('header');
+  var backToTop = document.getElementById('backToTop');
+  var progressBar = document.getElementById('scrollProgress');
+  var ticking = false;
+
+  function onScroll(){
+    var scrollY = window.scrollY;
+    header.classList.toggle('scrolled', scrollY > 30);
+    backToTop.classList.toggle('visible', scrollY > 700);
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
+  });
+  onScroll();
+
+  backToTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* Mobile nav */
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobileNav');
+  var overlay = document.getElementById('mobileNavOverlay');
+
+  function openNav(){
+    hamburger.setAttribute('aria-expanded','true');
+    mobileNav.classList.add('open');
+    overlay.classList.add('open');
+    document.body.classList.add('no-scroll');
+  }
+  function closeNav(){
+    hamburger.setAttribute('aria-expanded','false');
+    mobileNav.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+  }
+  hamburger.addEventListener('click', function(){
+    mobileNav.classList.contains('open') ? closeNav() : openNav();
+  });
+  overlay.addEventListener('click', closeNav);
+  mobileNav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeNav); });
+
+  /* Scrollspy */
+  var navLinks = document.querySelectorAll('[data-nav]');
+  var spySections = document.querySelectorAll('main section[id]');
+  if('IntersectionObserver' in window){
+    var spyIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.getAttribute('id');
+          navLinks.forEach(function(link){
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    spySections.forEach(function(sec){ spyIO.observe(sec); });
+  }
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15 });
+    revealEls.forEach(function(el){ revealIO.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* Counter animation (39K+ in the rate board) */
+  function animateCounter(el){
+    var target = Number(el.dataset.target);
+    var suffix = el.dataset.suffix || '';
+    var duration = 1400;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var value = Math.floor(eased * target);
+      el.textContent = value + suffix;
+      if(progress < 1){ requestAnimationFrame(step); }
+      else { el.textContent = target + suffix; }
+    }
+    requestAnimationFrame(step);
+  }
+  var counterEls = document.querySelectorAll('[data-target]');
+  if('IntersectionObserver' in window){
+    var counterIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          animateCounter(entry.target);
+          counterIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.5 });
+    counterEls.forEach(function(el){ counterIO.observe(el); });
+  }
+
+  /* Testimonial slider */
+  var track = document.getElementById('sliderTrack');
+  var slides = document.querySelectorAll('.slider__slide');
+  var dots = document.querySelectorAll('.slider__dot');
+  var prevBtn = document.getElementById('prevSlide');
+  var nextBtn = document.getElementById('nextSlide');
+  var current = 0;
+  var autoplayTimer;
+
+  function goToSlide(i){
+    current = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach(function(d, idx){ d.classList.toggle('active', idx === current); });
+  }
+  function nextSlide(){ goToSlide(current + 1); }
+  function prevSlide(){ goToSlide(current - 1); }
+  function startAutoplay(){ autoplayTimer = setInterval(nextSlide, 6000); }
+  function stopAutoplay(){ clearInterval(autoplayTimer); }
+
+  if(track && slides.length){
+    nextBtn.addEventListener('click', function(){ nextSlide(); stopAutoplay(); startAutoplay(); });
+    prevBtn.addEventListener('click', function(){ prevSlide(); stopAutoplay(); startAutoplay(); });
+    dots.forEach(function(d, idx){
+      d.addEventListener('click', function(){ goToSlide(idx); stopAutoplay(); startAutoplay(); });
+    });
+    var sliderEl = document.querySelector('.slider');
+    sliderEl.addEventListener('mouseenter', stopAutoplay);
+    sliderEl.addEventListener('mouseleave', startAutoplay);
+    goToSlide(0);
+    startAutoplay();
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-item__q');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-item__q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* Copy to clipboard */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.dataset.copy;
+      var original = btn.innerHTML;
+      function showCopied(){
+        btn.textContent = 'Copied!';
+        setTimeout(function(){ btn.innerHTML = original; }, 1800);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(showCopied).catch(function(){});
+      }
+    });
+  });
+
+  /* Newsletter form */
+  var form = document.getElementById('newsletterForm');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var emailInput = form.querySelector('input[type="email"]');
+      var email = emailInput.value.trim();
+      var isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!isValid){
+        form.classList.add('shake');
+        setTimeout(function(){ form.classList.remove('shake'); }, 500);
+        emailInput.focus();
+        return;
+      }
+      /* NOTE: hook this up to a real email service (Mailchimp, ConvertKit, Formspree, etc.) to actually collect addresses */
+      form.innerHTML = '<p class="form-success">Gbam! You\'re on the list — watch your inbox.</p>';
+    });
+  }
+
+  /* Footer year */
+  var yearEl = document.getElementById('year');
+  if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
